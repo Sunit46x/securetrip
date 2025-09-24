@@ -293,7 +293,14 @@ app.use(arrayToTextMiddleware); // Add array to text conversion middleware
 app.use(apiLogger); // Add API logging middleware
 
 // Serve static files from the FiaibnbDemo directory
-app.use(express.static('FiaibnbDemo'));
+app.use(express.static('FiaibnbDemo', {
+  setHeaders: (res, path) => {
+    if (path.endsWith('.css')) {
+      res.setHeader('Content-Type', 'text/css');
+      res.setHeader('Cache-Control', 'public, max-age=3600'); // Cache for 1 hour
+    }
+  }
+}));
 
 // Serve the main index.html file at the root route
 app.get('/', (req, res) => {
